@@ -1,0 +1,6 @@
+{
+  "name": "Aahara Saathi",
+  "description": "Eat Smart. Stay Healthy. Start Local. Community nutrition awareness platform featuring Smart Plate Check, multilingual Myth vs Fact cards with audio, Budget Meal Planner, non-judgmental BMI & habit tracker, awareness quizzes, Ask a Nutritionist, AI nutrition assistant, community impact analytics, and admin console.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

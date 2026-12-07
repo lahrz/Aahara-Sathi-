@@ -1,0 +1,152 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Private onboarding profile and nutrition preferences for an Aahara Saathi user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "ageGroup": { "type": "string", "enum": ["child_teen", "young_adult", "adult", "older_adult"] },
+        "preferredLanguage": { "type": "string", "enum": ["en", "kn", "hi"] },
+        "foodPreference": { "type": "string", "enum": ["vegetarian", "eggetarian", "non_vegetarian", "vegan"] },
+        "dietaryRestrictions": { "type": "string", "maxLength": 200 },
+        "dailyBudgetInr": { "type": "number" },
+        "activityLevel": { "type": "string", "enum": ["light", "moderate", "active"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "ageGroup", "preferredLanguage", "foodPreference", "dailyBudgetInr", "activityLevel", "updatedAt"]
+    },
+    "PlateLog": {
+      "title": "Plate Log",
+      "description": "Daily Plate Check entry recorded by a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "dateKey": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "mealLabel": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "foodNames": { "type": "array" },
+        "estimatedCostInr": { "type": "number" },
+        "carbsScore": { "type": "number" },
+        "proteinScore": { "type": "number" },
+        "fibreScore": { "type": "number" },
+        "vitaminsScore": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateKey", "mealLabel", "foodNames", "estimatedCostInr", "carbsScore", "proteinScore", "fibreScore", "vitaminsScore", "createdAt"]
+    },
+    "HabitLog": {
+      "title": "Habit Log",
+      "description": "Daily hydration, non-judgmental BMI screening snapshot, and healthy habit check-in.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "dateKey": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "waterGlasses": { "type": "number" },
+        "waterTarget": { "type": "number" },
+        "completedHabits": { "type": "array" },
+        "heightCm": { "type": "number" },
+        "weightKg": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateKey", "waterGlasses", "waterTarget", "completedHabits", "updatedAt"]
+    },
+    "QuizAttempt": {
+      "title": "Quiz Attempt",
+      "description": "Baseline, post-learning, or topic quiz score for awareness measurement.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "quizId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "assessmentType": { "type": "string", "enum": ["baseline", "post", "topic", "weekly"] },
+        "score": { "type": "number" },
+        "totalQuestions": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "quizId", "assessmentType", "score", "totalQuestions", "createdAt"]
+    },
+    "CommunityQuestion": {
+      "title": "Community Nutrition Question",
+      "description": "Question submitted to Ask a Nutritionist with optional verified expert reply.",
+      "type": "object",
+      "properties": {
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "topic": { "type": "string", "enum": ["Hostel & Budget", "Energy & Focus", "Local Foods", "Myths"] },
+        "question": { "type": "string", "minLength": 5, "maxLength": 600 },
+        "status": { "type": "string", "enum": ["open", "answered"] },
+        "isPublished": { "type": "boolean" },
+        "answer": { "type": "string", "maxLength": 1500 },
+        "answeredBy": { "type": "string", "maxLength": 100 },
+        "answeredRole": { "type": "string", "maxLength": 100 },
+        "isVerifiedExpert": { "type": "boolean" },
+        "helpfulCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorUid", "authorName", "topic", "question", "status", "isPublished", "isVerifiedExpert", "helpfulCount", "createdAt", "updatedAt"]
+    },
+    "CommunityFeedback": {
+      "title": "Community Feedback",
+      "description": "User awareness feedback submitted for community impact evaluation.",
+      "type": "object",
+      "properties": {
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "rating": { "type": "number" },
+        "category": { "type": "string", "enum": ["Plate Check", "Budget Meals", "Myth Cards", "General"] },
+        "comment": { "type": "string", "minLength": 3, "maxLength": 500 },
+        "isPublic": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorUid", "authorName", "rating", "category", "comment", "isPublic", "createdAt"]
+    },
+    "ManagedContent": {
+      "title": "Admin Managed Content",
+      "description": "Administrator-curated foods, ingredient price estimates, myth cards, weekly tips, and quiz items.",
+      "type": "object",
+      "properties": {
+        "contentType": { "type": "string", "enum": ["food_price", "weekly_tip", "myth_card", "quiz_item"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "subtitle": { "type": "string", "maxLength": 400 },
+        "body": { "type": "string", "maxLength": 1500 },
+        "costInr": { "type": "number" },
+        "languageCode": { "type": "string", "enum": ["en", "kn", "hi"] },
+        "isPublished": { "type": "boolean" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["contentType", "title", "isPublished", "updatedBy", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user onboarding profile and preferences."
+    },
+    "/users/{userId}/plateLogs/{logId}": {
+      "schema": { "$ref": "#/entities/PlateLog" },
+      "description": "Daily Plate Check logs belonging to a user."
+    },
+    "/users/{userId}/habitLogs/{dateKey}": {
+      "schema": { "$ref": "#/entities/HabitLog" },
+      "description": "Daily hydration and habit logs keyed by YYYY-MM-DD."
+    },
+    "/users/{userId}/quizProgress/{attemptId}": {
+      "schema": { "$ref": "#/entities/QuizAttempt" },
+      "description": "Baseline and post-learning quiz attempts per user."
+    },
+    "/communityQuestions/{questionId}": {
+      "schema": { "$ref": "#/entities/CommunityQuestion" },
+      "description": "Ask a Nutritionist Q&A entries with verified expert responses."
+    },
+    "/communityFeedback/{feedbackId}": {
+      "schema": { "$ref": "#/entities/CommunityFeedback" },
+      "description": "Community user feedback entries."
+    },
+    "/managedContent/{docId}": {
+      "schema": { "$ref": "#/entities/ManagedContent" },
+      "description": "Administrator-managed food prices, weekly tips, myths, and quiz items."
+    }
+  }
+}
